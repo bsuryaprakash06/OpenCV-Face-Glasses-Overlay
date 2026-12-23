@@ -1,57 +1,54 @@
 # OpenCV Face Glasses Overlay
 
-## Overview
-This project is a computer vision application built using Python and OpenCV. It overlays virtual glasses onto a human face by performing image processing techniques such as region of interest (ROI) extraction, alpha blending, and masking. The project demonstrates how basic computer vision methods can be used to achieve realistic image augmentation without deep learning models.
+A small notebook-based computer vision demo that positions a transparent glasses image over a face using OpenCV, NumPy, and image compositing. It demonstrates region-of-interest sizing and alpha-channel blending without a deep-learning model.
 
 ## Features
-- Detects face region and overlays sunglasses on it  
-- Supports transparent PNG images with alpha channel  
-- Automatically resizes glasses to fit the face area  
-- Uses mask-based blending for realistic overlay effect  
-- Lightweight implementation without machine learning or deep learning models  
 
-## Technologies Used
-- Python  
-- OpenCV (cv2)  
-- NumPy  
-- Matplotlib  
-- Jupyter Notebook  
-- Miniconda  
+- Loads a face photo and transparent glasses PNG.
+- Resizes and positions the glasses overlay to fit the detected face region.
+- Uses the PNG alpha channel and masking to blend the overlay with the input.
 
 ## Demo
 
-### Input and Output
-<img width="1090" height="524" alt="Face Glasses Overlay Result" src="https://github.com/user-attachments/assets/eebab0d7-d6de-4724-94f7-c6660fb22292" />
+### Input and output
 
-## Installation
+<img width="1090" height="524" alt="Face glasses overlay result" src="https://github.com/user-attachments/assets/eebab0d7-d6de-4724-94f7-c6660fb22292" />
 
-### 1. Clone the Repository
+## Requirements
+
+Python 3.10 is used in the example environment. Create and activate a virtual environment, then install the notebook dependencies:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+python -m pip install opencv-python numpy matplotlib notebook ipykernel
+```
+
+## Run
+
 ```bash
 git clone https://github.com/bsuryaprakash06/OpenCV-Face-Glasses-Overlay.git
 cd OpenCV-Face-Glasses-Overlay
+jupyter notebook SunGlassCV.ipynb
 ```
 
-### 2. Create and Activate Environment (Optional but Recommended)
-```bash
-conda create -n OpenCV python=3.10
-conda activate OpenCV
-```
-### 3. Install Required Dependencies
-```
-conda install opencv numpy matplotlib notebook ipykernel
-```
-### 4. Register Environment in Jupyter
-```bash
-python -m ipykernel install --user --name OpenCV --display-name "Python (OpenCV)"
-```
-### Usage
+Run the notebook cells in order. It reads `Input-Image.jpg` and `Glass.png` from the repository root, so launch Jupyter from that directory.
 
-- Run Jupyter Notebook
-- Open the project notebook file
-- Select the kernel: Python (OpenCV)
-- Run the cells sequentially to execute the program
+## Repository contents
 
+```text
+.
+├── Glass.png
+├── Input-Image.jpg
+├── SunGlassCV.ipynb
+├── LICENSE
+└── README.md
+```
 
-### Project Description
+## Notes
 
-The project reads a face image and a transparent glasses image, then identifies the region of interest on the face. The glasses are resized and positioned over the eyes using coordinate mapping. Alpha blending is applied to ensure smooth overlay and realistic output.
+The overlay placement is a lightweight image-processing demonstration; results depend on the input pose, face position, and glasses asset. It is not a face recognition system.
+
+## License
+
+See [LICENSE](LICENSE) for the terms applicable to this repository.
