@@ -20,7 +20,7 @@ Python 3.10 is used in the example environment. Create and activate a virtual en
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
 python -m pip install opencv-python numpy matplotlib notebook ipykernel
 ```
 
